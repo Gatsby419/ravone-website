@@ -14,7 +14,7 @@ const services = [
     title: "Website development",
     description:
       "A clear, fast, and memorable website that makes it easy for the right people to choose you.",
-    color: "coral",
+    color: "softBlue",
   },
   {
     number: "02",
@@ -22,7 +22,7 @@ const services = [
     title: "Apps & digital products",
     description:
       "Useful mobile and web apps, shaped around the people who will use them every day.",
-    color: "mint",
+    color: "skyBlue",
   },
   {
     number: "03",
