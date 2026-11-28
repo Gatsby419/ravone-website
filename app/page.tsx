@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FingolChat from "./components/FingolChat";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -462,6 +463,7 @@ export default function RaVonePage() {
           <span>Made with care, for people.</span>
         </div>
       </footer>
+      <FingolChat />
     </div>
   );
 }
