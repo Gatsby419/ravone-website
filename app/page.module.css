@@ -1,13 +1,13 @@
 .site {
-  --paper: #07162e;
-  --ink: #edf4ff;
-  --muted: #b3c2d7;
-  --teal: #8bb8ff;
-  --teal-dark: #1e4f94;
-  --coral: #78a7f5;
-  --mint: #102947;
-  --yellow: #a7c7ff;
-  --line: #203958;
+  --paper: #fffdf9;
+  --ink: #172b4d;
+  --muted: #5e7089;
+  --teal: #2767c8;
+  --teal-dark: #153e78;
+  --coral: #ef806d;
+  --mint: #e8f1ff;
+  --yellow: #ffd166;
+  --line: #e3eaf3;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
@@ -27,7 +27,7 @@
 
 .site a:focus-visible,
 .site summary:focus-visible {
-  outline: 3px solid #93bdff;
+  outline: 3px solid #3478ec;
   outline-offset: 4px;
 }
 
@@ -43,8 +43,8 @@
 }
 
 .header {
-  background: rgb(7 22 46 / 94%);
-  border-bottom: 1px solid rgb(143 180 230 / 14%);
+  background: rgb(255 253 249 / 94%);
+  border-bottom: 1px solid rgb(23 43 77 / 8%);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -94,7 +94,7 @@
 
 .mainNav a,
 .footerLinks a {
-  color: #c3d0e2;
+  color: #4b5e78;
   font-size: 13px;
   font-weight: 550;
   transition: color 160ms ease;
@@ -137,23 +137,23 @@
 }
 
 .buttonDark:hover {
-  background: #2863b2;
-  box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+  background: #102e5c;
+  box-shadow: 0 8px 20px rgb(23 43 77 / 16%);
 }
 
 .buttonPrimary {
-  background: var(--teal-dark);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+  background: var(--teal);
+  box-shadow: 0 8px 20px rgb(39 103 200 / 18%);
   color: white !important;
 }
 
 .buttonPrimary:hover {
-  background: #2863b2;
-  box-shadow: 0 12px 24px rgb(0 0 0 / 30%);
+  background: var(--teal-dark);
+  box-shadow: 0 12px 24px rgb(39 103 200 / 24%);
 }
 
 .buttonLight {
-  background: #edf4ff;
+  background: white;
   color: var(--teal-dark) !important;
 }
 
@@ -247,7 +247,7 @@
 }
 
 .textLink:hover {
-  color: #b7d4ff !important;
+  color: var(--teal-dark) !important;
 }
 
 .textLink .arrowIcon {
@@ -262,7 +262,7 @@
 
 .heroNote {
   align-items: center;
-  color: #b3c2d7;
+  color: #6a7881;
   display: flex;
   font-size: 11px;
   gap: 9px;
@@ -271,7 +271,7 @@
 
 .noteCheck {
   align-items: center;
-  background: #173860;
+  background: #e6effc;
   border-radius: 50%;
   color: var(--teal);
   display: inline-flex;
@@ -295,7 +295,7 @@
 }
 
 .artSun {
-  background: #173e70;
+  background: #ffe3aa;
   border-radius: 46% 54% 60% 40% / 49% 44% 56% 51%;
   height: 350px;
   position: absolute;
@@ -306,10 +306,10 @@
 }
 
 .projectWindow {
-  background: #0c2442;
-  border: 1px solid #274363;
+  background: white;
+  border: 1px solid rgb(29 43 55 / 8%);
   border-radius: 17px;
-  box-shadow: 0 25px 70px rgb(0 0 0 / 36%);
+  box-shadow: 0 25px 70px rgb(43 62 70 / 15%);
   max-width: 428px;
   overflow: hidden;
   position: relative;
@@ -320,9 +320,9 @@
 
 .windowTop {
   align-items: center;
-  background: #0a1e39;
-  border-bottom: 1px solid #1b3656;
-  color: #9fb3d0;
+  background: #f8fafc;
+  border-bottom: 1px solid #e8edf4;
+  color: #8794a4;
   display: flex;
   font-size: 9px;
   height: 39px;
@@ -338,22 +338,22 @@
 }
 
 .windowDots i {
-  background: #78a7f5;
+  background: #ef806d;
   border-radius: 50%;
   height: 6px;
   width: 6px;
 }
 
 .windowDots i:nth-child(2) {
-  background: #4f80c9;
+  background: #ffd166;
 }
 
 .windowDots i:nth-child(3) {
-  background: #78a8ff;
+  background: #83aaf0;
 }
 
 .windowMenu {
-  color: #7891b3;
+  color: #abb5c2;
   letter-spacing: 1px;
   position: absolute;
   right: 15px;
@@ -361,8 +361,8 @@
 
 .windowBody {
   background:
-    radial-gradient(ellipse at 86% 28%, rgb(112 160 235 / 14%), transparent 39%),
-    #0b2340;
+    radial-gradient(ellipse at 86% 28%, rgb(255 207 101 / 18%), transparent 39%),
+    #fffefa;
   height: 310px;
   overflow: hidden;
   position: relative;
@@ -386,7 +386,7 @@
 }
 
 .mockLogo span:last-child {
-  background: #d7e5f7;
+  background: #31424a;
   border-radius: 5px;
   height: 4px;
   width: 31px;
@@ -407,7 +407,7 @@
 }
 
 .mockTitle {
-  color: #f2f7ff;
+  color: #23323a;
   font-size: 41px;
   font-weight: 650;
   letter-spacing: -2.2px;
@@ -420,7 +420,7 @@
 }
 
 .mockLine {
-  background: #284466;
+  background: #e4ebf5;
   border-radius: 5px;
   height: 4px;
   margin-top: 9px;
@@ -433,7 +433,7 @@
 }
 
 .mockButton {
-  background: var(--teal-dark);
+  background: var(--teal);
   border-radius: 3px 3px 3px 1px;
   color: white;
   display: inline-block;
@@ -445,7 +445,7 @@
 
 .mockOrbit {
   align-items: center;
-  background: #204e87;
+  background: #ffe1ce;
   border-radius: 48% 52% 43% 57% / 53% 44% 56% 47%;
   display: flex;
   height: 179px;
@@ -459,9 +459,9 @@
 
 .orbitInner {
   align-items: center;
-  border: 1px dashed rgb(185 210 246 / 45%);
+  border: 1px dashed rgb(23 73 168 / 35%);
   border-radius: 50%;
-  color: #eaf3ff;
+  color: var(--teal-dark);
   display: flex;
   flex-direction: column;
   font-size: 7px;
@@ -479,7 +479,7 @@
 }
 
 .orbitStar {
-  color: #8db7ff;
+  color: #f17e61;
   font-size: 27px;
   position: absolute;
   right: 5px;
@@ -488,8 +488,8 @@
 
 .windowCaption {
   align-items: center;
-  border-top: 1px solid #1c385a;
-  color: #b0c1d9;
+  border-top: 1px solid #edf0ed;
+  color: #71807a;
   display: flex;
   font-size: 9px;
   gap: 8px;
@@ -498,7 +498,7 @@
 }
 
 .captionDot {
-  background: #85b5ff;
+  background: #87a8e0;
   border-radius: 50%;
   height: 6px;
   width: 6px;
@@ -537,11 +537,11 @@
 
 .floatingNote {
   align-items: center;
-  background: #102b4a;
-  border: 1px solid #2b486b;
+  background: white;
+  border: 1px solid #f0eee6;
   border-radius: 12px;
   bottom: 35px;
-  box-shadow: 0 12px 35px rgb(0 0 0 / 32%);
+  box-shadow: 0 12px 35px rgb(43 62 70 / 10%);
   display: flex;
   gap: 11px;
   left: 2%;
@@ -573,12 +573,12 @@
 }
 
 .floatingNote strong {
-  color: #edf4ff;
+  color: #32424a;
   font-size: 10px;
 }
 
 .floatingNote small {
-  color: #b4c6df;
+  color: #85918e;
   font-size: 9px;
   margin-top: 3px;
 }
@@ -586,7 +586,7 @@
 .scrollCue {
   align-items: center;
   bottom: 23px;
-  color: #aec1db !important;
+  color: #82908c !important;
   display: flex;
   font-size: 10px;
   gap: 10px;
@@ -601,7 +601,7 @@
 }
 
 .servicesSection {
-  background: #091e3a;
+  background: #f3f6fb;
 }
 
 .sectionHeading {
@@ -643,7 +643,7 @@
 }
 
 .serviceCard {
-  border: 1px solid rgb(145 178 219 / 14%);
+  border: 1px solid rgb(29 43 55 / 7%);
   border-radius: 16px;
   display: flex;
   flex-direction: column;
@@ -658,20 +658,20 @@
 }
 
 .serviceCard:hover {
-  box-shadow: 0 18px 34px rgb(0 0 0 / 28%);
+  box-shadow: 0 18px 34px rgb(29 43 55 / 10%);
   transform: translateY(-4px);
 }
 
 .softBlue {
-  background: #102d52;
+  background: #e1edff;
 }
 
 .skyBlue {
-  background: #133961;
+  background: #ffe5dc;
 }
 
 .lilac {
-  background: #1a3157;
+  background: #eee9ff;
 }
 
 .serviceCardTop,
@@ -682,16 +682,15 @@
 }
 
 .serviceNumber {
-  color: rgb(237 244 255 / 66%);
+  color: rgb(29 43 55 / 58%);
   font-size: 11px;
   font-weight: 700;
 }
 
 .serviceLabel {
-  background: rgb(237 244 255 / 10%);
-  border: 1px solid rgb(187 210 240 / 14%);
+  background: rgb(255 255 255 / 62%);
   border-radius: 99px;
-  color: #d8e6fa;
+  color: #546067;
   font-size: 9px;
   font-weight: 650;
   padding: 7px 11px;
@@ -710,7 +709,7 @@
 }
 
 .serviceCard p {
-  color: #bfcee2;
+  color: #56636a;
   font-size: 11px;
   line-height: 1.7;
   margin: 0;
@@ -719,7 +718,7 @@
 
 .roundArrow {
   align-items: center;
-  background: rgb(237 244 255 / 10%);
+  background: rgb(255 255 255 / 70%);
   border-radius: 50%;
   color: var(--ink);
   display: inline-flex;
@@ -733,12 +732,12 @@
 }
 
 .serviceCard:hover .roundArrow {
-  background: var(--teal-dark);
+  background: var(--ink);
   color: white;
 }
 
 .approachSection {
-  background: #081a34;
+  background: white;
 }
 
 .approachGrid {
@@ -763,13 +762,13 @@
 }
 
 .approachOuter {
-  background: #102a4b;
+  background: #fff0bf;
   height: 95%;
   width: 95%;
 }
 
 .approachMiddle {
-  background: #184275;
+  background: #f5ad98;
   height: 73%;
   width: 73%;
 }
@@ -797,10 +796,10 @@
 }
 
 .approachTag {
-  background: #102b4b;
+  background: white;
   border-radius: 99px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
-  color: #e8f1ff;
+  box-shadow: 0 8px 24px rgb(29 43 55 / 11%);
+  color: #44545c;
   font-size: 10px;
   font-weight: 650;
   padding: 11px 16px;
@@ -842,7 +841,7 @@
 
 .approachPoints li {
   align-items: center;
-  color: #ccd9ea;
+  color: #465660;
   display: flex;
   font-size: 12px;
   gap: 11px;
@@ -850,7 +849,7 @@
 
 .approachPoints li > span {
   align-items: center;
-  background: #17385f;
+  background: #e6effc;
   border-radius: 50%;
   color: var(--teal);
   display: inline-flex;
@@ -864,7 +863,7 @@
 }
 
 .processSection {
-  background: #091c36;
+  background: #fff8ef;
 }
 
 .processHeading {
@@ -900,8 +899,8 @@
 }
 
 .stepCard {
-  background: #102844;
-  border: 1px solid #264160;
+  background: white;
+  border: 1px solid #efeee8;
   border-radius: 14px;
   min-height: 245px;
   padding: 23px 24px;
@@ -909,7 +908,7 @@
 }
 
 .stepNumber {
-  color: #9bb1d0;
+  color: #8d9996;
   font-size: 10px;
   font-weight: 750;
   position: absolute;
@@ -930,18 +929,18 @@
 }
 
 .stepPeach {
-  background: #193e68;
-  color: #cadfff;
+  background: #ffe3d9;
+  color: #ba5944;
 }
 
 .stepYellow {
-  background: #244a79;
-  color: #e0ecff;
+  background: #fff0c4;
+  color: #96721a;
 }
 
 .stepBlue {
-  background: #2c5689;
-  color: #e7f1ff;
+  background: #dceaff;
+  color: var(--teal-dark);
 }
 
 .stepCard h3 {
@@ -960,8 +959,8 @@
 }
 
 .supportSection {
-  background: #0b2d59;
-  color: white;
+  background: #e8f0fc;
+  color: var(--ink);
 }
 
 .supportGrid {
@@ -972,7 +971,7 @@
 }
 
 .supportIntro .eyebrow {
-  color: #d5e5fc;
+  color: var(--teal-dark);
 }
 
 .supportIntro h2 {
@@ -980,7 +979,7 @@
 }
 
 .supportIntro > p:not(.eyebrow) {
-  color: rgb(255 255 255 / 76%);
+  color: #536986;
   font-size: 13px;
   line-height: 1.8;
   margin: 18px 0 25px;
@@ -1000,19 +999,19 @@
 }
 
 .supportContact a {
-  color: rgb(255 255 255 / 80%);
+  color: #536986;
   font-size: 11px;
   width: fit-content;
 }
 
 .supportContact a:hover {
-  color: white;
+  color: var(--teal-dark);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .faqPanel {
-  background: #112a49;
+  background: white;
   border-radius: 16px;
   color: var(--ink);
   padding: 28px 30px 22px;
@@ -1025,12 +1024,12 @@
 }
 
 .faqItem {
-  border-bottom: 1px solid #29425f;
+  border-bottom: 1px solid #ecefeb;
 }
 
 .faqItem summary {
   align-items: center;
-  color: #e1ecfb;
+  color: #34444c;
   cursor: pointer;
   display: flex;
   font-size: 12px;
@@ -1046,7 +1045,7 @@
 }
 
 .faqToggle {
-  border: 1px solid #4a668a;
+  border: 1px solid #dae1dd;
   border-radius: 50%;
   flex: 0 0 auto;
   height: 22px;
@@ -1102,7 +1101,7 @@
 }
 
 .contactSection {
-  background: #102a4a;
+  background: #fff0d0;
   overflow: hidden;
   position: relative;
 }
@@ -1117,7 +1116,7 @@
 }
 
 .contactInner .eyebrow {
-  color: #c2d9fb;
+  color: var(--teal-dark);
   justify-content: center;
   margin-bottom: 20px;
 }
@@ -1135,7 +1134,7 @@
 }
 
 .contactDescription {
-  color: #bdcce1;
+  color: #5e6868;
   font-size: 13px;
   line-height: 1.8;
   margin: 21px 0 25px;
@@ -1151,7 +1150,7 @@
 }
 
 .contactPhone {
-  color: #bdcce1 !important;
+  color: #58656a !important;
   font-size: 11px;
   font-weight: 600;
 }
@@ -1173,7 +1172,7 @@
 }
 
 .contactDecoration {
-  border: 1.5px solid rgb(139 184 255 / 34%);
+  border: 1.5px solid rgb(39 103 200 / 30%);
   border-radius: 50%;
   height: 100px;
   position: absolute;
@@ -1184,7 +1183,7 @@
 }
 
 .decorationTwo {
-  border-color: rgb(139 184 255 / 54%);
+  border-color: rgb(239 128 109 / 55%);
   border-radius: 48% 52% 60% 40%;
   bottom: 7%;
   height: 58px;
@@ -1219,7 +1218,7 @@
 }
 
 .footerMain > p {
-  color: #a3b6d2;
+  color: #78827f;
   font-size: 10px;
   margin: 0;
 }
@@ -1237,7 +1236,7 @@
 
 .footerBottom {
   align-items: center;
-  color: #91a6c4;
+  color: #8b9692;
   display: flex;
   font-size: 9px;
   justify-content: space-between;
