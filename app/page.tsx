@@ -115,8 +115,8 @@ export default function RaVonePage() {
             <span>RaVone</span>
           </a>
           <nav className={styles.mainNav} aria-label="Main navigation">
-            <a href="#services">What I do</a>
-            <a href="#approach">My approach</a>
+            <a href="#services">Our services</a>
+            <a href="#approach">Our approach</a>
             <a href="#support">Customer service</a>
           </nav>
           <a className={`${styles.button} ${styles.buttonSmall} ${styles.buttonDark}`} href="#contact">
