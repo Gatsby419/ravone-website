@@ -140,15 +140,15 @@ export default function RaVonePage() {
               <span className={styles.headlineHighlight}>go further.</span>
             </h1>
             <p className={styles.heroIntro}>
-              I build thoughtful websites and apps, and help people make
-              practical use of AI. Clear technology, made around real people.
+              We build websites and apps that are clear, useful, and easy to use. We also offer practical AI training that helps you work smarter and feel confident with new tools.
+             
             </p>
             <div className={styles.heroActions}>
               <a className={`${styles.button} ${styles.buttonPrimary}`} href="#services">
-                Explore what I do <ArrowIcon />
+                Explore what we do <ArrowIcon />
               </a>
               <a className={styles.textLink} href="#contact">
-                Tell me what you&apos;re working on
+                Tell us what you&apos;re working on
               </a>
             </div>
             <div className={styles.heroNote}>
@@ -233,7 +233,7 @@ export default function RaVonePage() {
           <div className={styles.wrap}>
             <div className={styles.sectionHeading}>
               <div>
-                <p className={styles.eyebrow}>HOW CAN I HELP?</p>
+                <p className={styles.eyebrow}>HOW CAN WE HELP?</p>
                 <h2>
                   Your next step
                   <br />
@@ -279,9 +279,9 @@ export default function RaVonePage() {
               <div className={`${styles.approachCircle} ${styles.approachInner}`}>
                 <SparkIcon />
                 <span>
-                  Good tech
+                  Bringing your ideas
                   <br />
-                  feels human.
+                  to life.
                 </span>
               </div>
               <span className={`${styles.approachTag} ${styles.approachTagTop}`}>
@@ -299,7 +299,7 @@ export default function RaVonePage() {
                 make life <span>easier.</span>
               </h2>
               <p className={styles.approachDescription}>
-                You don&apos;t need more jargon or a one-size-fits-all solution.
+                You don&apos;t need a one-size-fits-all solution.
                 You need someone who listens, makes a thoughtful plan, and
                 builds something useful with you.
               </p>
@@ -358,7 +358,7 @@ export default function RaVonePage() {
                 <div className={`${styles.stepIcon} ${styles.stepBlue}`}>03</div>
                 <h3>We build and make it better</h3>
                 <p>
-                  I bring the plan to life, share progress along the way, and
+                  We bring the plan to life, share progress along the way, and
                   help you feel ready for what comes next.
                 </p>
               </article>
