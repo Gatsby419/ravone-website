@@ -5,6 +5,16 @@
   z-index: 50;
 }
 
+.backdrop {
+  background: rgb(17 31 52 / 48%);
+  border: 0;
+  inset: 0;
+  padding: 0;
+  position: fixed;
+  touch-action: none;
+  z-index: 49;
+}
+
 .launcher {
   align-items: center;
   background: #153e78;
@@ -312,13 +322,26 @@
   }
 
   .panel {
+    border-radius: 18px;
     bottom: calc(76px + env(safe-area-inset-bottom));
     height: min(590px, calc(100dvh - 96px));
-    min-height: 350px;
+    min-height: min(350px, calc(100dvh - 96px));
     max-width: calc(100% - 24px);
     position: fixed;
     right: 12px;
     width: min(390px, calc(100% - 24px));
+  }
+
+  .panelHeader {
+    padding-top: 15px;
+  }
+
+  .conversation {
+    min-height: 0;
+  }
+
+  .composerArea {
+    padding-bottom: 10px;
   }
 
   .composer textarea {

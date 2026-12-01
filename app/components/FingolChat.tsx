@@ -46,7 +46,8 @@ export default function FingolChat() {
   const [error, setError] = useState<string | null>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const conversationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) {
@@ -55,13 +56,18 @@ export default function FingolChat() {
 
     if (window.matchMedia("(min-width: 481px)").matches) {
       inputRef.current?.focus();
+    } else {
+      closeButtonRef.current?.focus({ preventScroll: true });
     }
-    messagesEndRef.current?.scrollIntoView({ block: "end" });
+    const conversation = conversationRef.current;
+    if (conversation) {
+      conversation.scrollTop = conversation.scrollHeight;
+    }
 
     function handleKeyDown(event: globalThis.KeyboardEvent) {
       if (event.key === "Escape") {
         setIsOpen(false);
-        launcherRef.current?.focus();
+        launcherRef.current?.focus({ preventScroll: true });
       }
     }
 
@@ -70,8 +76,11 @@ export default function FingolChat() {
   }, [isOpen]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ block: "end" });
-  }, [messages, isSending]);
+    const conversation = conversationRef.current;
+    if (isOpen && conversation) {
+      conversation.scrollTop = conversation.scrollHeight;
+    }
+  }, [isOpen, messages, isSending]);
 
   async function sendMessage(text: string) {
     const content = text.trim();
@@ -151,10 +160,22 @@ export default function FingolChat() {
   }
 
   return (
-    <div className={styles.widget}>
+    <>
+      {isOpen && (
+        <button
+          aria-label="Close Fingol chat"
+          className={styles.backdrop}
+          onClick={() => {
+            setIsOpen(false);
+            launcherRef.current?.focus({ preventScroll: true });
+          }}
+          type="button"
+        />
+      )}
+      <div className={styles.widget}>
       <section
         aria-labelledby="fingol-title"
-        aria-modal="false"
+        aria-modal="true"
         className={styles.panel}
         hidden={!isOpen}
         id="fingol-chat-panel"
@@ -173,15 +194,21 @@ export default function FingolChat() {
             className={styles.closeButton}
             onClick={() => {
               setIsOpen(false);
-              launcherRef.current?.focus();
+              launcherRef.current?.focus({ preventScroll: true });
             }}
+            ref={closeButtonRef}
             type="button"
           >
             <span aria-hidden="true">×</span>
           </button>
         </header>
 
-        <div aria-label="Conversation with Fingol" className={styles.conversation} role="log">
+        <div
+          aria-label="Conversation with Fingol"
+          className={styles.conversation}
+          ref={conversationRef}
+          role="log"
+        >
           {messages.map((message) => (
             <div
               className={`${styles.message} ${
@@ -213,7 +240,6 @@ export default function FingolChat() {
               Fingol is thinking…
             </p>
           )}
-          <div ref={messagesEndRef} />
         </div>
 
         <div className={styles.composerArea}>
@@ -272,6 +298,7 @@ export default function FingolChat() {
           ✦
         </span>
       </button>
-    </div>
+      </div>
+    </>
   );
 }
