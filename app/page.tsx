@@ -318,7 +318,7 @@ export default function RaVonePage() {
                 </li>
               </ul>
               <a className={`${styles.textLink} ${styles.textLinkDark}`} href="#contact">
-                Get to know how I work <ArrowIcon />
+                Get to know how we work <ArrowIcon />
               </a>
             </div>
           </div>
@@ -335,27 +335,24 @@ export default function RaVonePage() {
               </p>
             </div>
             <div className={styles.stepsGrid}>
-              <article className={styles.stepCard}>
-                <span className={styles.stepNumber}>01</span>
-                <div className={`${styles.stepIcon} ${styles.stepPeach}`}>01</div>
+              <article className={`${styles.stepCard} ${styles.stepCardConversation}`}>
+                <div className={styles.stepIcon}>01 · DISCOVER</div>
                 <h3>We start with a conversation</h3>
                 <p>
                   Tell me where you want to go. I&apos;ll listen, ask the right
                   questions, and understand what matters to you.
                 </p>
               </article>
-              <article className={styles.stepCard}>
-                <span className={styles.stepNumber}>02</span>
-                <div className={`${styles.stepIcon} ${styles.stepYellow}`}>02</div>
+              <article className={`${styles.stepCard} ${styles.stepCardPlanning}`}>
+                <div className={styles.stepIcon}>02 · PLAN</div>
                 <h3>We make a clear plan</h3>
                 <p>
                   Together, we shape the scope, schedule, and next steps before
                   any work begins.
                 </p>
               </article>
-              <article className={styles.stepCard}>
-                <span className={styles.stepNumber}>03</span>
-                <div className={`${styles.stepIcon} ${styles.stepBlue}`}>03</div>
+              <article className={`${styles.stepCard} ${styles.stepCardBuilding}`}>
+                <div className={styles.stepIcon}>03 · BUILD</div>
                 <h3>We build and make it better</h3>
                 <p>
                   We bring the plan to life, share progress along the way, and
