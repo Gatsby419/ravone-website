@@ -38,17 +38,28 @@ function isChatMessage(value: unknown): value is ChatMessage {
 }
 
 function getAssistantReply(value: unknown) {
-  if (!isRecord(value) || !Array.isArray(value.choices)) {
+  if (!isRecord(value) || !Array.isArray(value.candidates)) {
     return null;
   }
 
-  const firstChoice = value.choices[0];
-  if (!isRecord(firstChoice) || !isRecord(firstChoice.message)) {
+  const firstCandidate = value.candidates[0];
+  if (!isRecord(firstCandidate) || !isRecord(firstCandidate.content)) {
     return null;
   }
 
-  const content = firstChoice.message.content;
-  return typeof content === "string" && content.trim() ? content.trim() : null;
+  const parts = firstCandidate.content.parts;
+  if (!Array.isArray(parts)) {
+    return null;
+  }
+
+  const reply = parts
+    .flatMap((part) =>
+      isRecord(part) && typeof part.text === "string" ? [part.text] : [],
+    )
+    .join("")
+    .trim();
+
+  return reply || null;
 }
 
 export async function POST(request: Request) {
@@ -103,7 +114,7 @@ export async function POST(request: Request) {
     return errorResponse("Please send a message to continue the conversation.", 400);
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return errorResponse(
       "Fingol’s AI connection isn’t set up yet. Please email RaVone in the meantime.",
@@ -111,57 +122,67 @@ export async function POST(request: Request) {
     );
   }
 
-  let openAiResponse: Response;
+  let geminiResponse: Response;
   try {
-    openAiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
+    geminiResponse = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": apiKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }],
+          },
+          contents: messages.map(({ role, content }) => ({
+            role: role === "assistant" ? "model" : "user",
+            parts: [{ text: content }],
+          })),
+          generationConfig: {
+            maxOutputTokens: 350,
+            temperature: 0.6,
+          },
+        }),
+        signal: AbortSignal.timeout(20_000),
       },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        messages: [{ role: "system", content: systemPrompt }, ...messages],
-        max_completion_tokens: 350,
-        temperature: 0.6,
-      }),
-      signal: AbortSignal.timeout(20_000),
-    });
+    );
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
       return errorResponse("Fingol is taking too long to reply. Please try again.", 504);
     }
 
-    console.error("Fingol could not reach the OpenAI API.", error);
+    console.error("Fingol could not reach the Gemini API.", error);
     return errorResponse(
       "Fingol couldn’t connect to its AI service. Please try again shortly.",
       502,
     );
   }
 
-  if (openAiResponse.status === 429) {
+  if (geminiResponse.status === 429) {
     return errorResponse("Fingol is busy right now. Please try again in a moment.", 429);
   }
 
-  if (!openAiResponse.ok) {
-    console.error("OpenAI returned an error for Fingol.", openAiResponse.status);
+  if (!geminiResponse.ok) {
+    console.error("Gemini returned an error for Fingol.", geminiResponse.status);
     return errorResponse(
       "Fingol couldn’t reply just now. Please try again shortly.",
       502,
     );
   }
 
-  let openAiPayload: unknown;
+  let geminiPayload: unknown;
   try {
-    openAiPayload = await openAiResponse.json();
+    geminiPayload = await geminiResponse.json();
   } catch (error) {
-    console.error("OpenAI returned an unreadable response to Fingol.", error);
+    console.error("Gemini returned an unreadable response to Fingol.", error);
     return errorResponse("Fingol received an unreadable reply. Please try again.", 502);
   }
 
-  const reply = getAssistantReply(openAiPayload);
+  const reply = getAssistantReply(geminiPayload);
   if (!reply) {
-    console.error("OpenAI returned no assistant message for Fingol.");
+    console.error("Gemini returned no assistant message for Fingol.");
     return errorResponse("Fingol couldn’t prepare a reply. Please try again.", 502);
   }
 

@@ -247,7 +247,7 @@ export default function FingolChat() {
             </button>
           </form>
           <p className={styles.privacyNote}>
-            Messages are sent to OpenAI to generate replies. Please don’t share
+            Messages are sent to Google Gemini to generate replies. Please don’t share
             passwords or sensitive information.
           </p>
         </div>
