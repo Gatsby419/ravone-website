@@ -53,7 +53,9 @@ export default function FingolChat() {
       return;
     }
 
-    inputRef.current?.focus();
+    if (window.matchMedia("(min-width: 481px)").matches) {
+      inputRef.current?.focus();
+    }
     messagesEndRef.current?.scrollIntoView({ block: "end" });
 
     function handleKeyDown(event: globalThis.KeyboardEvent) {

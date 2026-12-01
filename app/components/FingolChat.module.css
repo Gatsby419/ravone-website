@@ -315,9 +315,19 @@
     bottom: calc(76px + env(safe-area-inset-bottom));
     height: min(590px, calc(100dvh - 96px));
     min-height: 350px;
+    max-width: calc(100% - 24px);
     position: fixed;
     right: 12px;
-    width: calc(100vw - 24px);
+    width: min(390px, calc(100% - 24px));
+  }
+
+  .composer textarea {
+    font-size: 16px;
+    min-width: 0;
+  }
+
+  .composer textarea::placeholder {
+    font-size: 12px;
   }
 
   .launcher {
